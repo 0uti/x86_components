@@ -1,0 +1,26 @@
+# Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 <Dein Name / GitHub-Username>
+
+This documentation and reverse-engineered pinout data is licensed under the **Creative Commons Attribution 4.0 International License**.
+
+To view a copy of this license, visit:  
+https://creativecommons.org
+
+---
+
+## Summary of Terms
+
+You are free to:
+* **Share** — copy and redistribute the material in any medium or format for any purpose, even commercially.
+* **Adapt** — remix, transform, and build upon the material for any purpose, even commercially (e.g., for KiCad symbols, schematics, or hardware preservation databases).
+
+Under the following terms:
+* **Attribution** — You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.
+* **No additional restrictions** — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.
+
+---
+
+## Disclaimer of Warranty
+
+This documentation is provided **"AS IS"**, without warranty of any kind, express or implied, including but not limited to accuracy, completeness, or fitness for a particular purpose. In no event shall the author(s) be liable for any claim, hardware damage, or other liability arising from the use of this information.
