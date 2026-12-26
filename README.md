@@ -10,7 +10,7 @@ All documentation in this repository is reconstructed via continuity testing, di
 
 | Manufacturer | Part Number | Package | Function / Role | Reference Hardware | Documentation |
 |---|---|---|---|---|---|
-| **SiS** (Silicon Integrated Systems) | **85C407** | 100-Pin PQFP | Peripheral / Data Buffer & RTC Companion (for SiS 85C471) | EPoX / ProNiX GXA486SG | [Pinout & Notes](SiS_85C407/README.md) |
+| **SiS** (Silicon Integrated Systems) | **85C407** | 100-Pin PQFP | Peripheral / Data Buffer & RTC Companion (for SiS 85C471) | EPoX / ProNiX GXA486SG | [Pinout & Notes](SIS_85C407/README.md) |
 
 ---
 
@@ -20,7 +20,7 @@ All documentation in this repository is reconstructed via continuity testing, di
 x86_components/
 ├── LICENSE.md
 ├── README.md
-└── SiS_85C407/
+└── SIS_85C407/
     └── README.md
 ```
 
