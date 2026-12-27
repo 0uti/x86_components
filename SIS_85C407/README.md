@@ -15,9 +15,9 @@ The **SiS 85C407** is the companion IC (Peripheral / Data Buffer & RTC Companion
 
 1. **8-Bit Data Bus Buffer (`HD0–7` ↔ `SD0–7` ↔ `XD0–7`):** Replaces discrete `74F245` bus transceivers for the lower data byte between the host bus, ISA bus, and peripheral bus (BIOS ROM, KBC). *(The upper byte `SD8–15` is routed through an external `74LS245`.)*
 2. **Real-Time Clock & CMOS RAM (RTC):** Integrated MC146818-compatible RTC core with a `32.768 kHz` oscillator, `VBAT` backup, and internally wired `IRQ8`.
-3. **3× 8-to-1 System Multiplexers (integrated `74F151` equivalents):** Bundles 23 external `IRQ`, `DRQ`, and system status lines along with the internal `IRQ8` signal via a synchronized 8-step counter (`MPXS2`) onto the three serial multiplex outputs `MPXI0`, `MPXI1`, and `MPXI2` toward the SiS 85C471.
-4. **DMA Page & Address Buffer:** Buffers `HA17–HA23` onto `LA17–LA23` as well as `SA16–SA19`, and decodes I/O ports incorporating `HA13`.
-5. **Clock & Reset Conditioning:** Buffers the `14.31818 MHz` reference clock (`OSCIN` → `OSCOUT`) and monitors the system reset and power-good signals (`PWRGOOD`, `/SYSRST`).
+3. **3× 8-to-1 System Multiplexers (integrated `74F151` equivalents):** Bundles 23 external `IRQ`, `DRQ`, and system status lines along with the internal `IRQ8` signal via a synchronized 8-step counter (`MPXS0` & `MPXS2`) onto the three serial multiplex outputs `MPXI0`, `MPXI1`, and `MPXI2` toward the SiS 85C471.
+4. **DMA Page & Address Buffer:** Buffers `HA16–HA23` onto `LA17–LA23` as well as `SA16–SA19`.
+5. **Clock & Reset Conditioning:** Receives the `14.31818 MHz` reference clocks (`471REF` and `MPXS0`) and monitors the system reset and power-good signals (`PWRGOOD`, `/SYSRST`).
 
 ---
 
@@ -52,9 +52,9 @@ The **SiS 85C407** is the companion IC (Peripheral / Data Buffer & RTC Companion
 | **25** | `SA18` | I/O | System ISA Address Bit 18 (ISA slot A13) |
 | **26** | `SA19` | I/O | System ISA Address Bit 19 (ISA slot A12) |
 | **27** | `GND` | Power | Ground |
-| **28** | `OSCIN` | Input | 14.31818 MHz Reference Clock Input (from clock generator MX8315 Pin 4 `XCK`) |
+| **28** | `471REF` | Input | 14.31818 MHz Reference Clock Input (from clock generator MX8315 Pin 4 `XCK`) |
 | **29** | `/MASTER` | Input | ISA Bus Master Request (ISA slot D17) |
-| **30** | `CFG1` * | Input | Configuration / strapping input *(routed exclusively to a 1k pull-up resistor to VCC, no other board connections — see notes below)* |
+| **30** | `/REF` * | Input | Reference / Configuration input *(routed exclusively to a 1k pull-up resistor to VCC, no other board connections — see notes below)* |
 | **31** | `HA23` | Input | Host Address Bus Bit 23 (486 CPU socket) |
 | **32** | `HA22` | Input | Host Address Bus Bit 22 (486 CPU socket) |
 | **33** | `HA21` | Input | Host Address Bus Bit 21 (486 CPU socket) |
@@ -63,7 +63,7 @@ The **SiS 85C407** is the companion IC (Peripheral / Data Buffer & RTC Companion
 | **36** | `HA19` | Input | Host Address Bus Bit 19 (486 CPU socket) |
 | **37** | `HA18` | Input | Host Address Bus Bit 18 (486 CPU socket) |
 | **38** | `HA17` | Input | Host Address Bus Bit 17 (486 CPU socket) |
-| **39** | `HA13` | Input | Host Address Bus Bit 13 (for internal I/O address decoding) |
+| **39** | `HA16` | Input | Host Address Bus Bit 16 (486 CPU socket; buffered to `SA16`) |
 | **40** | `VCC` | Power | +5V Supply Voltage |
 | **41** | `HD7` | I/O | Host Data Bus Bit 7 (486 CPU socket) |
 | **42** | `HD6` | I/O | Host Data Bus Bit 6 (486 CPU socket) |
@@ -106,13 +106,13 @@ The **SiS 85C407** is the companion IC (Peripheral / Data Buffer & RTC Companion
 | **79** | `/DRRTC` | Input | RTC Data Read Strobe (from SiS 85C471, Port 71h) |
 | **80** | `/DWRTC` | Input | RTC Data Write Strobe (from SiS 85C471, Port 71h) |
 | **81** | `/ASRTC` | Input | RTC Address Strobe (from SiS 85C471, Port 70h) |
-| **82** | `/SYSRST` | Input | Local Power-On Reset / voltage monitoring (via 2N3904/2N3906 RC circuit) |
+| **82** | `PSTRB` | Input | Power Strobe / Power-On Reset timing input (via 2N3904/2N3906 RC voltage-monitoring circuit) |
 | **83** | `GND` | Power | Ground (shielding for watch crystal) |
 | **84** | `RTC_X1` | Analog | 32.768 kHz Watch Crystal Terminal 1 |
 | **85** | `RTC_X2` | Analog | 32.768 kHz Watch Crystal Terminal 2 |
 | **86** | `VBAT` | Power | CMOS Battery Input (+3.6V / +3V) |
-| **87** | `MPXS2` | Input | Multiplex Bus Sync/Select MSB (from SiS 85C471; clocks internal 3-bit counter) |
-| **88** | `OSCOUT` | Output | Buffered 14.31818 MHz Reference Clock Output (to SiS 85C471) |
+| **87** | `MPXS2` | Input | Multiplex Bus Sync/Select MSB (from SiS 85C471; syncs internal 3-bit counter) |
+| **88** | `MPXS0` | Input | Multiplex Bus Select LSB / 14.31818 MHz Reference Clock (shared with SiS 85C471 from clock IC MX8315) |
 | **89** | `DRQ5` | Input | 16-Bit DMA Request 5 (ISA slot D10 → MUX `MPXI1` Ch. 0) |
 | **90** | `DRQ6` | Input | 16-Bit DMA Request 6 (ISA slot D12 → MUX `MPXI1` Ch. 1) |
 | **91** | `DRQ7` | Input | 16-Bit DMA Request 7 (ISA slot D14 → MUX `MPXI1` Ch. 2) |
@@ -126,16 +126,16 @@ The **SiS 85C407** is the companion IC (Peripheral / Data Buffer & RTC Companion
 | **99** | `IRQ6` | Input | Interrupt Request 6 / Floppy (ISA slot B22 → MUX `MPXI2` Ch. 3) |
 | **100** | `IRQ9` | Input | Interrupt Request 9 / Cascade IRQ2 (ISA slot B4 → MUX `MPXI2` Ch. 4) |
 
-> **\* Technical Note on Pins 18 & 30 (`CFG0` / `CFG1`):**
-> * **Pin 18:** Verified on a desoldered IC to have no internal continuity to the `VCC` power rail, confirming it is a genuine logic input. On the GXA486SG PCB, it is hardwired directly to `+5V` (`VCC`).
-> * **Pin 30:** Connected exclusively to a `1 kΩ` pull-up resistor to `+5V` (`VCC`), with no traces leading to other ICs, slots, or jumpers.
-> * **Likely Function:** One of these two strapping inputs very likely acts as an **internal RTC enable/disable pin (`/RTCEN` or `RTCDIS`)**, allowing motherboard manufacturers to disable the integrated MC146818 RTC core (freeing ports `70h`/`71h` and `IRQ8`) when using an external Dallas/Odin RTC module. Since the GXA486SG uses the internal RTC, both inputs are tied high. Contributions or measurements from other SiS 85C407 motherboards (especially boards fitted with an external Dallas RTC) are welcome via Issues or Pull Requests.
+> **\* Technical Note on Pins 18 & 30 (`CFG0` / `/REF`):**
+> * **Pin 18 (`CFG0`):** Verified on a desoldered IC to have no internal continuity to the `VCC` power rail, confirming it is a genuine logic input. On the GXA486SG PCB, it is hardwired directly to `+5V` (`VCC`).
+> * **Pin 30 (`/REF`):** Connected exclusively to a `1 kΩ` pull-up resistor to `+5V` (`VCC`), with no traces leading to other ICs, slots, or jumpers. Because it is active-low and pulled high, this function is disabled on the GXA486SG.
+> * **Likely Function:** One of these two strapping/configuration inputs very likely acts as an **internal RTC enable/disable pin (`/RTCEN` or `RTCDIS`)** or clock/reference mode selector, allowing motherboard manufacturers to disable the integrated MC146818 RTC core (freeing ports `70h`/`71h` and `IRQ8`) when using an external Dallas/Odin RTC module. Since the GXA486SG uses the internal RTC, both inputs are tied high. Contributions or measurements from other SiS 85C407 motherboards (especially boards fitted with an external Dallas RTC) are welcome via Issues or Pull Requests.
 
 ---
 
 ## 3. Internal Multiplex Mapping (`MPXI0` – `MPXI2`)
 
-The three integrated 8-to-1 multiplexers (equivalent to the three external `74F151` encoders in the SiS 85C471 reference design) are synchronized via `MPXS2` (Pin 87):
+The three integrated 8-to-1 multiplexers (equivalent to the three external `74F151` encoders in the SiS 85C471 reference design) are synchronized via `MPXS0` (Pin 88, LSB/Clock) and `MPXS2` (Pin 87, MSB):
 
 | Channel | `MPXI0` (Pin 77) | `MPXI1` (Pin 75) | `MPXI2` (Pin 76) |
 |---:|---|---|---|
