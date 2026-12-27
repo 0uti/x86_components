@@ -17,7 +17,7 @@ The **SiS 85C407** is the companion IC (Peripheral / Data Buffer & RTC Companion
 2. **Real-Time Clock & CMOS RAM (RTC):** Integrated MC146818-compatible RTC core with a `32.768 kHz` oscillator, `VBAT` backup, and internally wired `IRQ8`.
 3. **3× 8-to-1 System Multiplexers (integrated `74F151` equivalents):** Bundles 23 external `IRQ`, `DRQ`, and system status lines along with the internal `IRQ8` signal via a synchronized 8-step counter (`MPXS0` & `MPXS2`) onto the three serial multiplex outputs `MPXI0`, `MPXI1`, and `MPXI2` toward the SiS 85C471.
 4. **DMA Page & Address Buffer:** Buffers `HA16–HA23` onto `LA17–LA23` as well as `SA16–SA19`.
-5. **Clock & Reset Conditioning:** Receives the `14.31818 MHz` reference clocks (`471REF` and `MPXS0`) and monitors the system reset and power-good signals (`PWRGOOD`, `/SYSRST`).
+5. **Clock & Reset Conditioning:** Receives the `14.31818 MHz` reference clocks (`471REF` and `MPXS0`) and monitors the system reset and power-good signals (`PWRGOOD`, `PSTRB`).
 
 ---
 
