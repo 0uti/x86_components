@@ -30,7 +30,7 @@ The **SiS 85C407** is the companion IC (Peripheral / Data Buffer & RTC Companion
 | **3** | `IRQ14` | Input | Interrupt Request 14 (ISA slot B7 → MUX `MPXI2` Ch. 7) |
 | **4** | `/IOCHCK` | Input | ISA I/O Channel Check / NMI trigger (ISA slot A1 → MUX `MPXI0` Ch. 0) |
 | **5** | `WIRQ` | Input | FPU / Weitek Coprocessor Interrupt (→ MUX `MPXI0` Ch. 1) |
-| **6** | `RC` | Output | Keyboard Controller Reset Output (→ MUX `MPXI0` Ch. 2; pulled down to GND on board via 1k resistor) |
+| **6** | `RC` | Input | Keyboard Controller CPU Reset (→ MUX `MPXI0` Ch. 2; pulled down to GND on board via 1k resistor) |
 | **7** | `DE-TURBO` | Input | Front-panel Turbo switch / De-Turbo (→ MUX `MPXI0` Ch. 3) |
 | **8** | `DRQ0` | Input | DMA Request 0 (ISA slot B20 → MUX `MPXI0` Ch. 4) |
 | **9** | `DRQ1` | Input | DMA Request 1 (ISA slot B18 → MUX `MPXI0` Ch. 5) |
