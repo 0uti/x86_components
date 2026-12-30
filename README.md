@@ -11,6 +11,7 @@ All documentation in this repository is reconstructed via continuity testing, di
 | Manufacturer | Part Number | Package | Function / Role | Reference Hardware | Documentation |
 |---|---|---|---|---|---|
 | **SiS** (Silicon Integrated Systems) | **85C407** | 100-Pin PQFP | Peripheral / Data Buffer & RTC Companion (for SiS 85C471) | EPoX / ProNiX GXA486SG | [Pinout & Notes](SIS_85C407/README.md) |
+| **IMI** (Integrated Microcircuits INC.) | **SC407** | 28-Pin SSOP | CMOS PLL Frequency Synthesizer with two indipendent clock buffers | | [Datasheet](IMI_SC470/IMISC470.pdf) |
 
 ---
 
